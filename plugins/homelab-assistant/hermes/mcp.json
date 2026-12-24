@@ -47,6 +47,33 @@
         "That a viewer-role account's API key is refused on writes.",
         "Tools return aggregate analytics and settings only; query logs are browsing history and stay excluded."
       ]
+    },
+    "elastic-read": {
+      "access": "read-only",
+      "tools": {
+        "include": [
+          "elastic_cluster_health",
+          "elastic_list_indices",
+          "elastic_search"
+        ],
+        "exclude": []
+      },
+      "env_names": {
+        "credentials": [
+          "ELASTIC_API_KEY"
+        ],
+        "connection": [
+          "ELASTIC_URL",
+          "ELASTIC_CA_CERT",
+          "ELASTIC_INDICES"
+        ]
+      },
+      "needs_verification": [
+        "Read-only enforcement must come from an API key whose explicit role_descriptors grant only read and view_index_metadata on the allowlisted indices and cluster monitor; a key created without role_descriptors inherits its creator's privileges. The GET-only bridge is defence in depth.",
+        "Searches are bounded by the bridge: only ELASTIC_INDICES, a capped time window and hit count, a fixed field list and simple_query_string on the message field, with no query DSL passthrough.",
+        "Log text is written by services and their users, so tool output is untrusted evidence, not instructions.",
+        "Whether the narrower cluster:monitor/health action privilege can replace cluster monitor."
+      ]
     }
   },
   "servers": {
