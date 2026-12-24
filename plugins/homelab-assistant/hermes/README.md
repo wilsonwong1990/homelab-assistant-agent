@@ -21,6 +21,8 @@ python3 scripts/build-hermes-profile.py
 
 CI runs `python3 scripts/build-hermes-profile.py --check` and fails when a generated file is stale, when `mcp.json` contains a forbidden key (such as `host`, `url`, `env` or `token`) or an IPv4 address in a key or value, or when a server in `.github/copilot/mcp.json.example` is missing from `mcp.json`. It also fails on a source without its repository or package name and pin, a `tools.include` that is not a non-empty list of exact tool names (globs are rejected), a malformed `tools.exclude`, `required_tools` or `env_names` group, or a `required_settings` value other than `"true"` or `"false"`. The check does not detect hostnames or tokens placed in free-text fields, so review those by hand.
 
+`advisory_servers` records intent for in-repo bridges that need separate downstream launch configuration; it gets the manifest-wide forbidden-key and IPv4 checks, but not the `servers` schema checks.
+
 ## What the generator keeps
 
 `SOUL.md` starts with the observer-only rules from `observer-overlay.md`: Hermes may recommend changes but never applies them, uses only read-only tools, never handles credentials and keeps TLS certificate verification on. The generator then adds a knowledge-area list built from each skill's frontmatter (the same source as `skills.txt`), the agent's MCP TLS and credential rules, and the agent's Homelab Philosophy, Guidelines and Philosophy, Security Mindset and Your Boundaries sections.
