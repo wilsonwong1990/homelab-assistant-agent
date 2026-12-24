@@ -22,6 +22,31 @@
           "K8S_CA_CERT"
         ]
       }
+    },
+    "nextdns-read": {
+      "access": "read-only",
+      "tools": {
+        "include": [
+          "nextdns_profile",
+          "nextdns_analytics_status",
+          "nextdns_blocked_domains",
+          "nextdns_domain_check"
+        ],
+        "exclude": []
+      },
+      "env_names": {
+        "credentials": [
+          "NEXTDNS_API_KEY"
+        ],
+        "connection": [
+          "NEXTDNS_PROFILE_ID"
+        ]
+      },
+      "needs_verification": [
+        "That NextDNS API keys have no read-only scope, so read-only enforcement comes from the GET-only bridge; a key from a separate viewer-role account adds defence in depth.",
+        "That a viewer-role account's API key is refused on writes.",
+        "Tools return aggregate analytics and settings only; query logs are browsing history and stay excluded."
+      ]
     }
   },
   "servers": {
