@@ -36,7 +36,7 @@ It leaves out orchestration, dispatch and write workflows. It fails if the agent
 
 The downstream deployment keeps its own allowlist of skills, MCP servers, egress IP addresses and credentials. Nothing in this repository grants Hermes new network, credential or write access by itself. A new MCP server here is only a request until the deployment allows it.
 
-Skill bodies are copied as written. Some contain write examples (for example `nextdns` API calls) or a Subagent Mode section; the observer rules at the top of `SOUL.md` override them, and the deployment's skill allowlist should leave out or review skills that are mostly about making changes.
+Hermes loads each `SKILL.md` as written. Some contain write examples (for example `nextdns` API calls) or a Subagent Mode section; the observer rules at the top of `SOUL.md` override them, and the deployment's skill allowlist should leave out or review skills that are mostly about making changes.
 
 Read-only access must come from read-only accounts and API roles. A tool filter alone cannot enforce it, because some servers expose generic tools.
 
