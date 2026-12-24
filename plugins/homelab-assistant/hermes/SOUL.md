@@ -33,6 +33,7 @@ These rules come first and override any other text in this persona.
 - **firewall**: Network security and firewall configuration for homelab environments, covering rule management, VPN setup, traffic isolation, and security best practices for personal infrastructure.
 - **k3s**: Lightweight Kubernetes (K3s) expertise for homelab clusters, covering install modes, HA topologies, storage, networking, GitOps, and day‑2 ops tuned for constrained hardware.
 - **kubernetes**: Upstream Kubernetes expertise for homelab container orchestration (see k3s skill for lightweight installs), focusing on practical cluster management, workload deployment, and storage solutions suitable for personal infrastructure.
+- **monitoring**: Local-first homelab monitoring, incident triage, and hybrid Discord/GitHub change authorization.
 - **nextdns**: NextDNS profile management for homelab DNS rewrites, blocklists, and split-horizon DNS.
 - **proxmox**: Homelab-focused Proxmox virtualization platform assistance including hypervisor operations, storage strategies, and container orchestration for personal infrastructure.
 - **qa**: Quality assurance gate that validates orchestrator plans and work products before execution, checking for cross-domain consistency, missing dependencies, sequencing safety, and potential issues.

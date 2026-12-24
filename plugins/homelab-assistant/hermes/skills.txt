@@ -4,6 +4,7 @@ elk
 firewall
 k3s
 kubernetes
+monitoring
 nextdns
 proxmox
 qa
