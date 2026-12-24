@@ -230,14 +230,13 @@ When dispatched as a subagent by the orchestrator:
 
 **MCP Tools Available** (unifi-network):
 - `unifi-network-unifi_tool_index` — **Call this first** to discover all available tools and their schemas
-- `unifi-network-unifi_execute` — Execute a discovered tool by name with arguments
-- `unifi-network-unifi_batch` — Execute multiple tools in parallel (returns job IDs)
-- `unifi-network-unifi_batch_status` — Check status of batch operations
+- `unifi-network-unifi_read` — Run a discovered read tool by name with arguments, or several together by passing `calls`; refuses tools that change state
+- `unifi-network-unifi_change` and `unifi-network-unifi_disrupt` run change and disruptive tools; do not use them during investigation
 
 **Investigation Workflow:**
 1. Call `unifi-network-unifi_tool_index` to discover available tools
 2. Use the discovered tools to gather network state
-3. Use `unifi-network-unifi_batch` when you need to query multiple things simultaneously
+3. Pass several `calls` to `unifi-network-unifi_read` when you need to query multiple things at once
 
 **Investigation Checklist:**
 1. Discover available tools via `unifi-network-unifi_tool_index`
