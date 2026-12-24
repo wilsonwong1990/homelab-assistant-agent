@@ -1,6 +1,29 @@
 {
   "schema_version": 1,
   "description": "Hermes observer MCP manifest for homelab-assistant. Intent only: names, pinned sources, read-only tool intent and credential env var names. No hosts, URLs, tokens or secret values. The downstream deployment keeps its own allowlist of servers, egress and credentials; nothing here grants access by itself.",
+  "advisory_servers": {
+    "kubernetes-read": {
+      "access": "read-only",
+      "tools": {
+        "include": [
+          "k8s_list_nodes",
+          "k8s_list_pods",
+          "k8s_list_deployments",
+          "k8s_list_events"
+        ],
+        "exclude": []
+      },
+      "env_names": {
+        "credentials": [
+          "K8S_TOKEN"
+        ],
+        "connection": [
+          "K8S_API_SERVER",
+          "K8S_CA_CERT"
+        ]
+      }
+    }
+  },
   "servers": {
     "proxmox-mcp": {
       "source": {
