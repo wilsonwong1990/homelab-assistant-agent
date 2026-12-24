@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "description": "Hermes observer MCP manifest for homelab-assistant. Intent only: names, pinned sources, read-only tool intent and credential env var names. No hosts, URLs, tokens or secret values. The downstream deployment keeps its own allowlist of servers, egress and credentials; nothing here grants access by itself.",
+  "servers": {
+    "proxmox-mcp": {
+      "source": {
+        "type": "git",
+        "repository": "https://github.com/wilsonwong1990/proxmox-mcp",
+        "commit": "72b5b70bb5609aee239ffaf18709188079240fd8",
+        "package_name": "proxmox-mcp",
+        "package_version": "3.0.0"
+      },
+      "access": "read-only",
+      "tls_verify": true,
+      "tools": {
+        "include": ["pve_get_*", "pve_list_*"],
+        "exclude": []
+      },
+      "env_names": {
+        "credentials": null,
+        "connection": null
+      },
+      "needs_verification": [
+        "Credential and connection env var names for this commit were not read; fill them in from the server's documentation.",
+        "Whether Hermes tools.include accepts glob patterns (documented for tools.exclude only); otherwise list each pve_get_* and pve_list_* tool explicitly.",
+        "Read-only enforcement must come from a read-only Proxmox API role, not from the tool filter."
+      ]
+    },
+    "unifi-network": {
+      "source": {
+        "type": "pypi",
+        "package_name": "unifi-network-mcp",
+        "package_version": "0.62.2"
+      },
+      "access": "read-only",
+      "tls_verify": true,
+      "tools": {
+        "include": ["unifi_tool_index", "unifi_read"],
+        "exclude": ["unifi_change", "unifi_disrupt", "unifi_load_tools"]
+      },
+      "env_names": {
+        "credentials": ["UNIFI_NETWORK_API_KEY", "UNIFI_NETWORK_USERNAME", "UNIFI_NETWORK_PASSWORD"],
+        "connection": ["UNIFI_NETWORK_HOST", "UNIFI_NETWORK_PORT", "UNIFI_NETWORK_SITE", "UNIFI_NETWORK_VERIFY_SSL"]
+      },
+      "needs_verification": [
+        "That unifi_read in 0.62.2 performs only read (GET) operations.",
+        "unifi_load_tools is excluded because it can enlarge the tool surface; confirm Hermes still works without it.",
+        "Which credential mode (API key or local username and password) the observer uses; use a read-only UniFi account either way.",
+        "Read-only enforcement must come from a read-only UniFi account, not from the tool filter."
+      ]
+    }
+  }
+}

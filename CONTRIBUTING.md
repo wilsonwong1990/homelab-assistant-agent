@@ -62,6 +62,7 @@ Add or improve expertise in specific domains:
    - Test the agent behavior
    - Update documentation
    - Keep the marketplace catalog in `.github/plugin/marketplace.json` and plugin assets under `plugins/homelab-assistant/`
+   - If you changed the agent, a skill or an MCP server, run `python3 scripts/build-hermes-profile.py` to regenerate the Hermes observer profile; CI fails if it is stale
 
 4. **Commit with clear messages**
    ```bash

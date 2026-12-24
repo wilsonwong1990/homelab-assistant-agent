@@ -1,0 +1,27 @@
+# Validates JSON files and checks that the generated Hermes profile is current.
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Validate JSON
+        run: |
+          git ls-files '*.json' '*.json.example' | while read -r file; do
+            python3 -m json.tool "$file" > /dev/null || { echo "Invalid JSON: $file"; exit 1; }
+          done
+
+      - name: Check Hermes profile is up to date
+        run: python3 scripts/build-hermes-profile.py --check

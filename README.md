@@ -60,6 +60,7 @@ plugins/homelab-assistant/
 ├── plugin.json
 ├── com.github.copilot/agents/
 │   └── homelab-assistant.agent.md
+├── hermes/                      # Generated Hermes observer profile (not loaded by Copilot)
 └── skills/
     ├── code-review/SKILL.md
     ├── documentation/SKILL.md
@@ -75,6 +76,16 @@ plugins/homelab-assistant/
 ```
 
 Keep the plugin self-contained, preserve the skill frontmatter, and do not add personal infrastructure details or credentials. Validate JSON files with `python3 -m json.tool <file>` and check that every marketplace source and skill path exists before submitting a pull request.
+
+### Hermes observer profile
+
+`plugins/homelab-assistant/hermes/` holds a generated persona, skill list and MCP manifest so a [Hermes Agent](https://hermesagent.com/docs) deployment can reuse this agent as an observer-only assistant. The Copilot plugin does not load it. After you change the agent, add a skill or change an MCP server, run:
+
+```shell
+python3 scripts/build-hermes-profile.py
+```
+
+CI runs the same script with `--check` and fails if the generated files are stale. See [the Hermes profile README](plugins/homelab-assistant/hermes/README.md) for how changes reach Hermes and what still needs verification.
 
 ## License
 
