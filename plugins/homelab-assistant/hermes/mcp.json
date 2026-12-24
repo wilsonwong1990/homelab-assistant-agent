@@ -14,19 +14,47 @@
       "tls_verify": true,
       "tools": {
         "include": [
-          "pve_get_*",
-          "pve_list_*"
+          "pve_get_nodes_lxc_config",
+          "pve_get_nodes_lxc_lxc",
+          "pve_get_nodes_lxc_migrate",
+          "pve_get_nodes_lxc_snapshot_snapshot",
+          "pve_get_nodes_lxc_status_current",
+          "pve_get_nodes_qemu_config",
+          "pve_get_nodes_qemu_migrate",
+          "pve_get_nodes_qemu_qemu",
+          "pve_get_nodes_qemu_snapshot_snapshot",
+          "pve_get_nodes_qemu_status_current",
+          "pve_get_nodes_status",
+          "pve_get_nodes_storage_content_content",
+          "pve_get_nodes_storage_status",
+          "pve_get_nodes_storage_storage",
+          "pve_get_nodes_tasks_log",
+          "pve_get_nodes_tasks_status",
+          "pve_get_nodes_tasks_tasks",
+          "pve_get_nodes_version",
+          "pve_list_nodes",
+          "pve_list_version"
         ],
         "exclude": []
       },
       "env_names": {
-        "credentials": null,
-        "connection": null
+        "credentials": [
+          "PROXMOX_TOKEN_ID",
+          "PROXMOX_TOKEN_SECRET"
+        ],
+        "connection": [
+          "PROXMOX_HOST",
+          "PROXMOX_CA_CERT"
+        ]
+      },
+      "required_settings": {
+        "PROXMOX_READ_ONLY": "true",
+        "PROXMOX_ALLOW_SELF_SIGNED": "false"
       },
       "needs_verification": [
-        "Credential and connection env var names for this commit were not read; fill them in from the server's documentation.",
-        "Whether Hermes tools.include accepts glob patterns (documented for tools.exclude only); otherwise list each pve_get_* and pve_list_* tool explicitly.",
-        "Read-only enforcement must come from a read-only Proxmox API role, not from the tool filter."
+        "tools.include lists every tool at this commit whose only HTTP method is GET; regenerate it when the pin changes.",
+        "Read-only enforcement must come from a read-only Proxmox API token role. PROXMOX_READ_ONLY=true is an extra guard that hides and blocks non-GET tools, not a replacement.",
+        "PROXMOX_HOST, PROXMOX_TOKEN_ID and PROXMOX_TOKEN_SECRET are required at startup; PROXMOX_CA_CERT is optional and names a CA file for a private certificate."
       ]
     },
     "unifi-network": {
@@ -65,11 +93,15 @@
           "UNIFI_NETWORK_VERIFY_SSL"
         ]
       },
+      "required_settings": {
+        "UNIFI_NETWORK_VERIFY_SSL": "true"
+      },
       "needs_verification": [
         "That unifi_read in 0.62.2 runs only tools whose registered effect is read (the shared meta-tool code refuses other effects) and that those tools perform only GET requests.",
         "unifi_load_tools is excluded because it can enlarge the tool surface; confirm Hermes still works without it.",
         "Which credential mode (API key or local username and password) the observer uses; use a read-only UniFi account either way.",
-        "Read-only enforcement must come from a read-only UniFi account, not from the tool filter."
+        "Read-only enforcement must come from a read-only UniFi account, not from the tool filter.",
+        "unifi-network-mcp 0.62.2 defaults UNIFI_NETWORK_VERIFY_SSL to false; the controller certificate must be trusted by the server before setting it to true."
       ]
     }
   }
