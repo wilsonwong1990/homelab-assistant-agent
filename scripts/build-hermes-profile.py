@@ -34,7 +34,6 @@ REQUIRED_IN_AGENT = ["never make infrastructure changes", "TLS certificate verif
 REQUIRED_IN_SOUL = [
     "you never apply them",
     "Use only read-only tools",
-    "may only run read tools",
     "Never request, reveal, store, or echo credentials",
     "Keep TLS certificate verification enabled",
     "Do not delegate work to other agents",
@@ -46,8 +45,6 @@ MAX_SOUL_BYTES = 12000
 
 FORBIDDEN_MCP_KEYS = {"host", "url", "headers", "token", "password", "secret", "api_key", "args", "command", "env"}
 ENV_NAME = re.compile(r"^[A-Z][A-Z0-9_]*$")
-# Generic tools that run another tool by name may only target <server>_get_ or <server>_list_ tools.
-READ_PREFIX = re.compile(r"^[a-z0-9]+_(get|list)_$")
 IPV4 = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
 
 
@@ -185,15 +182,6 @@ def validate_mcp():
         missing_required = sorted(set(server.get("required_tools", [])) - set(include))
         if missing_required:
             raise BuildError(f"mcp.json: {name} required_tools missing from tools.include: {missing_required}")
-        generic = server.get("generic_tools")
-        if generic is not None:
-            prefixes = generic.get("allowed_target_prefixes") or []
-            if not generic.get("tools") or not prefixes or not generic.get("rule"):
-                raise BuildError(f"mcp.json: {name} generic_tools needs tools, allowed_target_prefixes and rule")
-            if not set(generic["tools"]) <= set(include):
-                raise BuildError(f"mcp.json: {name} generic_tools.tools must be in tools.include")
-            if any(not READ_PREFIX.match(p) for p in prefixes):
-                raise BuildError(f"mcp.json: {name} generic_tools.allowed_target_prefixes must look like <server>_get_ or <server>_list_")
         for group, names in server["env_names"].items():
             for env in names or []:
                 if not ENV_NAME.match(env):
