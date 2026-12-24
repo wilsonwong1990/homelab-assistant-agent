@@ -40,6 +40,12 @@ Hermes loads each `SKILL.md` as written. Some contain write examples (for exampl
 
 Read-only access must come from read-only accounts and API roles. A tool filter alone cannot enforce it, because some servers expose generic tools.
 
+### UniFi generic tools
+
+The `unifi` skill tells the agent to use `unifi_tool_index`, `unifi_execute`, `unifi_batch` and `unifi_batch_status`. `mcp.json` lists them under `required_tools` and in `tools.include`, so the observer keeps the same workflow as the Copilot agent. `unifi_execute` and `unifi_batch` run another tool by name, so `tools.include` cannot limit what they reach. `generic_tools` records the safeguard: they may only run tools whose names start with `unifi_get_` or `unifi_list_`, the persona repeats that rule, and a read-only UniFi account enforces it. The generator fails if a required tool is missing from `tools.include`, if a tool is both included and excluded, or if `generic_tools` allows anything other than `<server>_get_` or `<server>_list_` targets.
+
+The pinned `unifi-network-mcp` 0.62.2 does not expose `unifi_execute`, `unifi_batch` or `unifi_batch_status`; it exposes `unifi_read`, `unifi_change` and `unifi_disrupt`. `unifi_read` stays in `tools.include` so Hermes can still read UniFi data with this pin, and `unifi_change` and `unifi_disrupt` stay excluded. Before relying on the required tools, either pin a release that exposes them or update the skill (Needs verification).
+
 ## Mapping to Hermes configuration
 
 These Hermes behaviors are documented:
@@ -53,6 +59,6 @@ Needs verification:
 - The byte limit at which Hermes truncates `SOUL.md`.
 - Whether `${VAR}` substitution applies inside an MCP server's `env` mapping.
 - Whether `tools.include` accepts glob patterns such as `pve_get_*`. The docs describe globs only for `tools.exclude`.
-- Each entry under `needs_verification` in `mcp.json`, including the Proxmox credential env var names and whether `unifi_read` is read-only.
+- Each entry under `needs_verification` in `mcp.json`, including the Proxmox credential env var names, which `unifi-network-mcp` release exposes the skill's required tools, and whether every `unifi_get_*` and `unifi_list_*` tool is read-only.
 
 `mcp.json` uses a top-level `servers` object, not `mcpServers`, so it cannot be mistaken for a Copilot MCP configuration.

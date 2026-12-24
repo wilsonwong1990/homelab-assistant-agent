@@ -13,7 +13,10 @@
       "access": "read-only",
       "tls_verify": true,
       "tools": {
-        "include": ["pve_get_*", "pve_list_*"],
+        "include": [
+          "pve_get_*",
+          "pve_list_*"
+        ],
         "exclude": []
       },
       "env_names": {
@@ -34,16 +37,53 @@
       },
       "access": "read-only",
       "tls_verify": true,
+      "required_tools": [
+        "unifi_tool_index",
+        "unifi_execute",
+        "unifi_batch",
+        "unifi_batch_status"
+      ],
       "tools": {
-        "include": ["unifi_tool_index", "unifi_read"],
-        "exclude": ["unifi_change", "unifi_disrupt", "unifi_load_tools"]
+        "include": [
+          "unifi_tool_index",
+          "unifi_execute",
+          "unifi_batch",
+          "unifi_batch_status",
+          "unifi_read"
+        ],
+        "exclude": [
+          "unifi_change",
+          "unifi_disrupt",
+          "unifi_load_tools"
+        ]
+      },
+      "generic_tools": {
+        "tools": [
+          "unifi_execute",
+          "unifi_batch"
+        ],
+        "allowed_target_prefixes": [
+          "unifi_get_",
+          "unifi_list_"
+        ],
+        "rule": "unifi_execute and unifi_batch run another tool by name, so tools.include cannot limit what they reach. They may only run read tools whose names start with an allowed prefix; never create, update, delete, set, toggle, restart or other change tools. A read-only UniFi account is the enforcement; this rule and the persona are guidance."
       },
       "env_names": {
-        "credentials": ["UNIFI_NETWORK_API_KEY", "UNIFI_NETWORK_USERNAME", "UNIFI_NETWORK_PASSWORD"],
-        "connection": ["UNIFI_NETWORK_HOST", "UNIFI_NETWORK_PORT", "UNIFI_NETWORK_SITE", "UNIFI_NETWORK_VERIFY_SSL"]
+        "credentials": [
+          "UNIFI_NETWORK_API_KEY",
+          "UNIFI_NETWORK_USERNAME",
+          "UNIFI_NETWORK_PASSWORD"
+        ],
+        "connection": [
+          "UNIFI_NETWORK_HOST",
+          "UNIFI_NETWORK_PORT",
+          "UNIFI_NETWORK_SITE",
+          "UNIFI_NETWORK_VERIFY_SSL"
+        ]
       },
       "needs_verification": [
-        "That unifi_read in 0.62.2 performs only read (GET) operations.",
+        "unifi-network-mcp 0.62.2 does not expose unifi_execute, unifi_batch or unifi_batch_status (it exposes unifi_read, unifi_change and unifi_disrupt), but the unifi skill tells the agent to use them. Either pin a release that exposes the required tools or update the skill; until then Hermes can reach UniFi data only through unifi_read.",
+        "That every unifi_get_* and unifi_list_* tool reached through unifi_execute, unifi_batch or unifi_read is annotated readOnlyHint=true and performs only read (GET) operations.",
         "unifi_load_tools is excluded because it can enlarge the tool surface; confirm Hermes still works without it.",
         "Which credential mode (API key or local username and password) the observer uses; use a read-only UniFi account either way.",
         "Read-only enforcement must come from a read-only UniFi account, not from the tool filter."
